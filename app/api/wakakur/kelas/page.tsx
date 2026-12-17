@@ -2,8 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import styles from '../wakakur.module.css';
-
+import styles from '../../../wakakur/wakakur.module.css';
 interface Kelas {
   _id: string;
   name: string;

@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import styles from '../wakakur.module.css';
+import styles from '../../../wakakur/wakakur.module.css';
 
 interface Jadwal {
   _id: string;
