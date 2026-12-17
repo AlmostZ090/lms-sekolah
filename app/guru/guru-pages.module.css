@@ -1,0 +1,814 @@
+/* app/guru/guru-pages.module.css */
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pageHeader h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink-900);
+}
+
+.addButton {
+  background: var(--navy-900);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.addButton:hover {
+  background: var(--navy-800);
+}
+
+/* ============================================================
+   TABS (untuk halaman Assesmen)
+   ============================================================ */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 6px;
+  background: var(--surface-card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: #f5f7fb;
+  color: var(--ink-900);
+}
+
+.tabActive {
+  background: var(--navy-900);
+  color: white;
+}
+
+.tabActive:hover {
+  background: var(--navy-800);
+  color: white;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.tableWrapper {
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tableWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tableWrapper th {
+  text-align: left;
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  border-bottom: 1px solid var(--border);
+  background: #fafbfc;
+}
+
+.tableWrapper td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-900);
+  vertical-align: middle;
+}
+
+.tableWrapper tr:last-child td {
+  border-bottom: none;
+}
+
+.tableWrapper tr:hover td {
+  background: #fafbfc;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+.actionButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: background 0.1s;
+  margin-right: 4px;
+}
+
+.actionEdit {
+  color: var(--navy-700);
+}
+.actionEdit:hover {
+  background: rgba(34, 61, 105, 0.08);
+}
+
+.actionDelete {
+  color: var(--danger);
+}
+.actionDelete:hover {
+  background: rgba(217, 79, 76, 0.08);
+}
+
+.actionView {
+  color: var(--success);
+}
+.actionView:hover {
+  background: rgba(47, 174, 122, 0.08);
+}
+
+/* ============================================================
+   FILE LINK
+   ============================================================ */
+.fileLink {
+  color: var(--navy-700);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fileLink:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   TYPE BADGE (untuk Assesmen)
+   ============================================================ */
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   GRADE BADGE
+   ============================================================ */
+.gradeBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(47, 174, 122, 0.12);
+  color: var(--success);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progressWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progressText {
+  font-size: 0.82rem;
+  color: var(--ink-600);
+  font-weight: 500;
+}
+
+.progressBar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 160px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progressFillWarning {
+  background: var(--amber-500);
+}
+
+.progressFillDanger {
+  background: var(--danger);
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.modalContent {
+  background: white;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modalContent h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: var(--ink-900);
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalForm label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink-600);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.modalForm input,
+.modalForm select,
+.modalForm textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  background: var(--surface);
+  font-family: inherit;
+  color: var(--ink-900);
+}
+
+.modalForm textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.modalForm input:focus,
+.modalForm select:focus,
+.modalForm textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(34, 61, 105, 0.12);
+}
+
+.modalForm input[type="file"] {
+  padding: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modalActions button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.modalCancel {
+  background: var(--border);
+  color: var(--ink-600);
+}
+.modalCancel:hover {
+  background: #d0d5e0;
+}
+
+.modalSubmit {
+  background: var(--navy-900);
+  color: white;
+}
+.modalSubmit:hover {
+  background: var(--navy-800);
+}
+.modalSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   MODAL INFO & WIDE
+   ============================================================ */
+.modalWide {
+  max-width: 800px;
+}
+
+.modalInfo {
+  font-size: 0.88rem;
+  color: var(--ink-600);
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #f6f7fb;
+  border-radius: var(--radius-sm);
+}
+
+.modalInfo strong {
+  color: var(--ink-900);
+}
+
+/* ============================================================
+   TYPE PICKER (modal pilih tipe assesmen)
+   ============================================================ */
+.typePicker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.typePickerItem {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.typePickerItem:hover {
+  border-color: var(--navy-700);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.typePickerIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.typePickerLabel {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-900);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-400);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   SEARCH BAR (opsional)
+   ============================================================ */
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  max-width: 400px;
+}
+
+.searchWrapper:focus-within {
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(34, 61, 105, 0.12);
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--ink-900);
+  min-width: 0;
+}
+
+.searchInput::placeholder {
+  color: var(--ink-400);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tableWrapper th,
+  .tableWrapper td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .modalContent {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .typePicker {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================================
+   QUESTION BUILDER
+   ============================================================ */
+.questionBuilder {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fafbfc;
+  padding: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.questionBuilderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.questionBuilderTitle {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink-900);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.questionCounter {
+  font-size: 0.78rem;
+  color: var(--ink-400);
+}
+
+.questionActions {
+  display: flex;
+  gap: 8px;
+}
+
+.questionAddBtn {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--ink-700);
+}
+
+.questionAddBtn:hover {
+  border-color: var(--navy-700);
+  color: var(--navy-800);
+  background: #f0f4fa;
+}
+
+.questionAddPg {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #2563eb;
+}
+
+.questionAddPg:hover {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: #2563eb;
+}
+
+.questionAddEssay {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #d97706;
+}
+
+.questionAddEssay:hover {
+  background: rgba(217, 119, 6, 0.15);
+  border-color: #d97706;
+}
+
+.questionItem {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.questionItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.questionNumber {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-600);
+}
+
+.questionTypeTag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.questionTypePg {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.questionTypeEssay {
+  background: rgba(217, 119, 6, 0.12);
+  color: #d97706;
+}
+
+.questionRemoveBtn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0 6px;
+  line-height: 1;
+}
+
+.questionRemoveBtn:hover {
+  color: #b91c1c;
+}
+
+.questionField {
+  margin-bottom: 10px;
+}
+
+.questionField label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-600);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.questionField input,
+.questionField textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: white;
+  font-family: inherit;
+}
+
+.questionField input:focus,
+.questionField textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(34, 61, 105, 0.1);
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optionRow input[type="radio"] {
+  accent-color: #2563eb;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.optionLabel {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-600);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.optionInput {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: inherit;
+}
+
+.optionInput:focus {
+  outline: none;
+  border-color: var(--navy-700);
+}
+
+.optionCorrectLabel {
+  font-size: 0.7rem;
+  color: var(--ink-400);
+  margin-left: 24px;
+  margin-bottom: 8px;
+}
+
+.pointsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pointsRow label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+
+.pointsRow input {
+  width: 80px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.questionEmpty {
+  text-align: center;
+  padding: 20px;
+  color: var(--ink-400);
+  font-size: 0.82rem;
+}
+
+.totalPoints {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #eef4ff;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.totalPointsValue {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ============================================================
+   GRADING MODAL (Koreksi Jawaban)
+   ============================================================ */
+.gradingQuestionList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gradingQuestionItem {
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.gradingOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gradingOptionRow {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gradingOptionCorrect {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.gradingOptionWrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.gradingEssayAnswer {
+  margin-top: 10px;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+/* Form Nilai Box */
+.gradingActionBox {
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}

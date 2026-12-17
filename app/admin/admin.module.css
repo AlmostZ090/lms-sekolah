@@ -1,0 +1,257 @@
+/* app/admin/admin.module.css */
+
+/* ============================================================
+   ADMIN LAYOUT
+   ============================================================ */
+
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+  width: 270px;
+  background: var(--navy-950);
+  color: #f2f4f9;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 100;
+}
+
+/* Brand / Logo */
+.sidebarBrand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebarLogo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.sidebarLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.sidebarBrand h1 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sidebarBrand span {
+  font-size: 0.7rem;
+  color: rgba(242, 244, 249, 0.45);
+  display: block;
+  margin-top: 1px;
+}
+
+/* Navigation */
+.sidebarNav {
+  flex: 1;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(242, 244, 249, 0.3);
+  padding: 12px 8px 8px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(242, 244, 249, 0.6);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.navLink:hover {
+  background: rgba(201, 168, 76, 0.3);
+  color: #C9A84C;
+}
+
+.navLinkActive {
+  background: rgba(201, 168, 76, 0.3);
+  color: #C9A84C;
+}
+
+.navLinkActive .navIcon {
+  color: var(--amber-400);
+}
+
+.navIcon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.navBadge {
+  margin-left: auto;
+  background: var(--amber-500);
+  color: var(--navy-950);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: 20px;
+}
+
+/* Sidebar Footer (User Profile) */
+.sidebarFooter {
+  padding: 16px 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebarAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--amber-400);
+  flex-shrink: 0;
+}
+
+.sidebarUserInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebarUserInfo .name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f2f4f9;
+  display: block;
+}
+
+.sidebarUserInfo .role {
+  font-size: 0.75rem;
+  color: rgba(242, 244, 249, 0.4);
+  display: block;
+}
+
+.sidebarLogout {
+  background: none;
+  border: none;
+  color: rgba(242, 244, 249, 0.35);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+  transition: color 0.15s;
+}
+
+.sidebarLogout:hover {
+  color: var(--danger);
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+
+.mainContent {
+  flex: 1;
+  padding: 28px 36px 40px;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ============================================================
+   MOBILE SIDEBAR OVERLAY
+   ============================================================ */
+
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--ink-900);
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    width: 280px;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarOverlay {
+    display: block;
+  }
+
+  .sidebarOverlayHidden {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .mainContent {
+    padding: 20px 16px 32px;
+  }
+}

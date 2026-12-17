@@ -1,0 +1,326 @@
+/* app/kepsek/kepsek.module.css */
+
+/* ============================================================
+   LAYOUT & SIDEBAR
+   ============================================================ */
+.kepsekLayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+.sidebar {
+  width: 270px;
+  background: var(--navy-950);
+  color: #f2f4f9;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebarBrand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebarLogo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.sidebarLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.sidebarBrand h1 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sidebarBrand span {
+  font-size: 0.7rem;
+  color: rgba(242, 244, 249, 0.45);
+  display: block;
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(242, 244, 249, 0.3);
+  padding: 12px 8px 8px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(242, 244, 249, 0.6);
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  background: rgba(201, 168, 76, 0.3);
+  color: #c9a84c;
+}
+
+.navLinkActive {
+  background: rgba(201, 168, 76, 0.3);
+  color: #c9a84c;
+}
+
+.navIcon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebarFooter {
+  padding: 16px 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebarAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--amber-400);
+}
+
+.sidebarUserInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebarUserInfo .name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+}
+
+.sidebarUserInfo .role {
+  font-size: 0.75rem;
+  color: rgba(242, 244, 249, 0.4);
+  display: block;
+}
+
+.sidebarLogout {
+  background: none;
+  border: none;
+  color: rgba(242, 244, 249, 0.35);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+}
+
+.sidebarLogout:hover {
+  color: var(--danger);
+}
+
+.mainContent {
+  flex: 1;
+  padding: 28px 36px 40px;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ============================================================
+   PAGE HEADER & WELCOME
+   ============================================================ */
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink-900);
+  margin-bottom: 24px;
+}
+
+.welcomeCard {
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+  color: white;
+  padding: 2rem 2.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcomeCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(240, 169, 58, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.welcomeCard h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.welcomeCard p {
+  color: rgba(242, 244, 249, 0.7);
+  font-size: 0.95rem;
+  position: relative;
+}
+
+/* ============================================================
+   DASHBOARD — STATS
+   ============================================================ */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  margin-bottom: 6px;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin: 1.75rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE (HAMBURGER & OVERLAY)
+   ============================================================ */
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--ink-900);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-400);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    width: 280px;
+    transition: transform 0.3s;
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+  .sidebarOverlay {
+    display: block;
+  }
+  .sidebarOverlayHidden {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .mainContent {
+    padding: 20px 16px 32px;
+  }
+}

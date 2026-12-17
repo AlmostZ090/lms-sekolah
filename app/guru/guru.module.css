@@ -1,0 +1,1288 @@
+/* app/guru/guru.module.css */
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.guruLayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  width: 270px;
+  background: var(--navy-950);
+  color: #f2f4f9;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebarBrand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebarLogo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.sidebarLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.sidebarBrand h1 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sidebarBrand span {
+  font-size: 0.7rem;
+  color: rgba(242, 244, 249, 0.45);
+  display: block;
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(242, 244, 249, 0.3);
+  padding: 12px 8px 8px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(242, 244, 249, 0.6);
+  transition: all 0.15s ease;
+}
+
+.navLink:hover {
+  background: rgba(201, 168, 76, 0.3);
+  color: #c9a84c;
+}
+
+.navLinkActive {
+  background: rgba(201, 168, 76, 0.3);
+  color: #c9a84c;
+}
+
+.navIcon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebarFooter {
+  padding: 16px 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebarAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--amber-400);
+}
+
+.sidebarUserInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebarUserInfo .name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+}
+
+.sidebarUserInfo .role {
+  font-size: 0.75rem;
+  color: rgba(242, 244, 249, 0.4);
+  display: block;
+}
+
+.sidebarLogout {
+  background: none;
+  border: none;
+  color: rgba(242, 244, 249, 0.35);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+}
+
+.sidebarLogout:hover {
+  color: var(--danger);
+}
+
+.mainContent {
+  flex: 1;
+  padding: 28px 36px 40px;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--ink-900);
+  cursor: pointer;
+  padding: 8px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    width: 280px;
+    transition: transform 0.3s;
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+  .sidebarOverlay {
+    display: block;
+  }
+  .sidebarOverlayHidden {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .mainContent {
+    padding: 20px 16px 32px;
+  }
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink-900);
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   DASHBOARD — WELCOME CARD
+   ============================================================ */
+.welcomeCard {
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+  color: white;
+  padding: 2rem 2.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcomeCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(240, 169, 58, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.welcomeCard h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.welcomeCard p {
+  color: rgba(242, 244, 249, 0.7);
+  font-size: 0.95rem;
+  position: relative;
+}
+
+/* ============================================================
+   DASHBOARD — STATS
+   ============================================================ */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  margin-bottom: 6px;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin: 1.75rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ============================================================
+   CLASS GRID & CARDS — REDESIGN
+   ============================================================ */
+.classGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.classCard {
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.classCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* Accent bar di atas card */
+.classCard::before {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--navy-700), var(--navy-900));
+}
+
+.classCardHomeroom::before {
+  background: linear-gradient(90deg, var(--amber-500), var(--amber-400));
+}
+
+/* Header card: ikon + nama */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 20px 12px;
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #eef2f9, #dce4f2);
+  color: var(--navy-800);
+}
+
+.classCardHomeroom .cardIcon {
+  background: linear-gradient(135deg, #fef3dc, #fce4b3);
+  color: #b07b1a;
+}
+
+.cardHeaderText {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.cardSubtitle {
+  font-size: 0.8rem;
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+/* Meta info (tingkat, jumlah siswa) */
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 16px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-600);
+  background: #f5f7fb;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.metaItem svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-400);
+}
+
+/* Badge WALI KELAS */
+.homeroomBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+  color: #3a2a08;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(240, 169, 58, 0.3);
+}
+
+/* Student list */
+.studentList {
+  border-top: 1px solid var(--border);
+  padding: 14px 20px 18px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.studentListHeader {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-400);
+  margin-bottom: 10px;
+}
+
+.studentItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  color: var(--ink-900);
+}
+
+.studentAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.studentName {
+  flex: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scrollbar untuk student list */
+.studentList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.studentList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studentList::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.studentList::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-400);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.emptyState {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ink-400);
+  font-size: 0.9rem;
+  background: white;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.emptyStateIcon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+  margin-bottom: 4px;
+}
+
+.emptyStateTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+
+.emptyStateText {
+  font-size: 0.85rem;
+  color: var(--ink-400);
+  max-width: 320px;
+}
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-400);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--navy-700);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   JADWAL HARI INI
+   ============================================================ */
+.todayHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.todayBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+  color: #3a2a08;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jadwalList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jadwalItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.jadwalItem:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.jadwalItemNow {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.15);
+}
+
+.jadwalItemNow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #2563eb;
+}
+
+.jadwalTime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 70px;
+  padding: 8px 10px;
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+  color: white;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.jadwalTimeStart {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jadwalTimeEnd {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1;
+}
+
+.jadwalInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.jadwalSubject {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 4px;
+}
+
+.jadwalMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.jadwalMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--ink-600);
+  font-weight: 500;
+}
+
+.jadwalNow {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.emptyJadwal {
+  text-align: center;
+  padding: 32px 20px;
+  background: white;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--ink-400);
+  font-size: 0.88rem;
+}
+
+.emptyJadwalIcon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   JADWAL MINGGUAN (grid)
+   ============================================================ */
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dayCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.15s;
+}
+
+.dayCardToday {
+  border-color: var(--amber-500);
+  box-shadow: 0 4px 14px rgba(240, 169, 58, 0.2);
+}
+
+.dayCardHeader {
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dayCardHeaderToday {
+  background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+  color: #3a2a08;
+}
+
+.dayName {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dayCount {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.dayCardHeaderToday .dayCount {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.dayCardBody {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.dayEmpty {
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 0.78rem;
+  padding: 12px 0;
+  font-style: italic;
+}
+
+.miniJadwal {
+  padding: 8px 10px;
+  background: #f5f7fb;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border-left: 3px solid var(--navy-700);
+  transition: all 0.15s;
+}
+
+.miniJadwal:hover {
+  background: #eef2f8;
+}
+
+.miniJadwalTime {
+  font-size: 0.7rem;
+  color: var(--ink-400);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.miniJadwalSubject {
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 2px;
+}
+
+.miniJadwalClass {
+  font-size: 0.72rem;
+  color: var(--ink-600);
+}
+
+/* ============================================================
+   PENDING & UPCOMING SECTION
+   ============================================================ */
+.twoColGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .twoColGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.panelHeader {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panelCount {
+  background: rgba(217, 79, 76, 0.1);
+  color: var(--danger);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.panelCountInfo {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+}
+
+.panelBody {
+  padding: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.panelItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.panelItem:hover {
+  background: #f5f7fb;
+}
+
+.panelItemIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  background: #eef2f9;
+}
+
+.panelItemContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.panelItemTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panelItemMeta {
+  font-size: 0.72rem;
+  color: var(--ink-400);
+}
+
+.panelEmpty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--ink-400);
+  font-size: 0.85rem;
+}
+
+.panelEmptyIcon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   QUICK ACTIONS
+   ============================================================ */
+.quickActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.quickAction {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.quickAction:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--navy-700);
+}
+
+.quickActionIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, #eef2f9, #dce4f2);
+}
+
+.quickActionLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.quickActionDesc {
+  font-size: 0.72rem;
+  color: var(--ink-400);
+}
+
+/* ============================================================
+   HOMEROOM CARD — FULL WIDTH (2 kolom dalam)
+   ============================================================ */
+.homeroomCard {
+  grid-column: 1 / -1;   /* ✅ span full width di grid */
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.homeroomCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.homeroomCard::before {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--amber-500), var(--amber-400));
+}
+
+.homeroomInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 280px;
+}
+
+/* Kolom kiri — info & stats */
+.homeroomLeft {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid var(--border);
+}
+
+.homeroomRight {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: #fafbfc;
+}
+
+.homeroomHeaderRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.homeroomHeaderIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef3dc, #fce4b3);
+  color: #b07b1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.homeroomTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.homeroomSubtitle {
+  font-size: 0.85rem;
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+.homeroomArrow {
+  margin-left: auto;
+  font-size: 1.2rem;
+  color: var(--ink-400);
+  transition: transform 0.15s;
+}
+
+.homeroomCard:hover .homeroomArrow {
+  transform: translateX(4px);
+  color: var(--navy-700);
+}
+
+/* Stats grid dalam card */
+.homeroomStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.homeroomStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 6px;
+  background: #f8f9fc;
+  border-radius: 10px;
+  border: 1px solid #eef0f5;
+  transition: all 0.15s;
+}
+
+.homeroomStat:hover {
+  background: #eef2f8;
+  border-color: var(--navy-700);
+}
+
+.homeroomStatIcon {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.homeroomStatValue {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.1;
+}
+
+.homeroomStatLabel {
+  font-size: 0.65rem;
+  color: var(--ink-400);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.homeroomBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+  color: #3a2a08;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  box-shadow: 0 2px 8px rgba(240, 169, 58, 0.3);
+}
+
+/* Kolom kanan — daftar siswa */
+.studentListHeader {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-400);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.studentListCount {
+  background: var(--navy-900);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+}
+
+.studentList {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+  max-height: 220px;
+  padding-right: 4px;
+}
+
+.studentList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.studentList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studentList::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.studentItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+}
+
+.studentItem:hover {
+  border-color: var(--navy-700);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.studentAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-950));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.studentName {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studentEmail {
+  font-size: 0.68rem;
+  color: var(--ink-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .homeroomInner {
+    grid-template-columns: 1fr;
+  }
+
+  .homeroomLeft {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 480px) {
+  .homeroomStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .studentList {
+    grid-template-columns: 1fr;
+  }
+}
